@@ -65,7 +65,7 @@ WHERE email = 'your-admin-email@example.com';
 
 Log out and sign in again after changing the role so the new role is loaded into the session. Do not expose a public “make me admin” form.
 
-## 📌 Notes
+##  Notes
 
 This project is under active development — backend and remaining pages will be added in upcoming stages.
 
