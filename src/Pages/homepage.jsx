@@ -1,3 +1,5 @@
+import { useState, useMemo } from 'react';
+import { Search } from 'lucide-react';
 import ProductCard from '../component/productcard';
 
 export default function HomePage({
@@ -7,8 +9,47 @@ export default function HomePage({
   onViewDetails,
   onLoginClick,
 }) {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    if (!searchQuery.trim()) return products;
+    const query = searchQuery.toLowerCase();
+    return products.filter(
+      (product) =>
+        product.title.toLowerCase().includes(query) ||
+        product.seller.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query)
+    );
+  }, [products, searchQuery]);
+
+  const displayProducts = filteredProducts.slice(0, 6);
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
   return (
     <div className="page page--wide">
+      <section className="home-search-section" aria-labelledby="home-search-label">
+        <h2 id="home-search-label" className="visually-hidden">Search items</h2>
+        <div className="home-search-box">
+          <Search size={20} className="home-search-icon" aria-hidden="true" />
+          <input
+            type="text"
+            placeholder="Search books, notes, electronics..."
+            value={searchQuery}
+            onChange={handleSearchChange}
+            className="home-search-input"
+            aria-label="Search items"
+          />
+        </div>
+        {searchQuery && (
+          <p className="home-search-count">
+            Showing {displayProducts.length} of {filteredProducts.length} results for "{searchQuery}"
+          </p>
+        )}
+      </section>
+
       <section className="hero-section">
         <h1 className="hero-title">Find what you need. Sell what you don't.</h1>
         <p className="hero-copy">
