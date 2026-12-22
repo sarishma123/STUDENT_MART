@@ -68,17 +68,23 @@ export default function HomePage({
 
       <section className="section-surface">
         <h2 className="section-title">Recently Posted</h2>
-        <div className="product-grid">
-          {products.slice(0, 6).map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isWishlisted={wishlist.includes(product.id)}
-              onToggleWishlist={() => onToggleWishlist(product.id)}
-              onViewDetails={() => onViewDetails(product.id)}
-            />
-          ))}
-        </div>
+        {displayProducts.length > 0 ? (
+          <div className="product-grid">
+            {displayProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                isWishlisted={wishlist.includes(product.id)}
+                onToggleWishlist={() => onToggleWishlist(product.id)}
+                onViewDetails={() => onViewDetails(product.id)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state">
+            <p className="muted">No items match your search.</p>
+          </div>
+        )}
       </section>
 
       <section className="section-surface section-surface--tinted">
