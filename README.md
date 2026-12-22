@@ -2,12 +2,12 @@
 
 A React-based student marketplace app that lets students browse, search, and favorite items for sale.
 
-## 🎯 About:
+##  About:
 
 StudentMart is a fourth-semester BCA project built to give students a simple platform to buy and sell items within their college community.
 within the collage phriphery
 
-## ✅ Current Features
+## Current Features
 
 - Product browsing
 - Search
@@ -25,7 +25,7 @@ within the collage phriphery
 - JavaScript (JSX)
 - PHP
 
-## 🚀 Getting Started
+##  Getting Started
 
 1. Clone the repository.
 2. Install dependencies:
@@ -65,7 +65,7 @@ WHERE email = 'your-admin-email@example.com';
 
 Log out and sign in again after changing the role so the new role is loaded into the session. Do not expose a public “make me admin” form.
 
-## 📌 Notes
+##  Notes
 
 This project is under active development — backend and remaining pages will be added in upcoming stages.
 
