@@ -1,53 +1,32 @@
-import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
 import ProductCard from '../component/productcard';
 
 export default function HomePage({
   products,
+  searchQuery,
+  onSearchChange,
   wishlist,
   onToggleWishlist,
   onViewDetails,
   onLoginClick,
 }) {
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const filteredProducts = useMemo(() => {
-    if (!searchQuery.trim()) return products;
-    const query = searchQuery.toLowerCase();
-    return products.filter(
-      (product) =>
-        product.title.toLowerCase().includes(query) ||
-        product.seller.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query)
-    );
-  }, [products, searchQuery]);
-
-  const displayProducts = filteredProducts.slice(0, 6);
-
-  const handleSearchChange = (e) => {
-    setSearchQuery(e.target.value);
-  };
-
   return (
     <div className="page page--wide">
-      <section className="home-search-section" aria-labelledby="home-search-label">
-        <h2 id="home-search-label" className="visually-hidden">Search items</h2>
+      <section className="home-search-section" aria-label="Search items">
         <div className="home-search-box">
           <Search size={20} className="home-search-icon" aria-hidden="true" />
           <input
             type="text"
             placeholder="Search books, notes, electronics..."
-            value={searchQuery}
-            onChange={handleSearchChange}
+            value={searchQuery || ''}
+            onChange={(e) => onSearchChange(e.target.value)}
             className="home-search-input"
             aria-label="Search items"
           />
         </div>
-        {searchQuery && (
-          <p className="home-search-count">
-            Showing {displayProducts.length} of {filteredProducts.length} results for "{searchQuery}"
-          </p>
-        )}
+        <p className="home-search-count">
+          Showing {products.length} item{products.length === 1 ? '' : 's'}
+        </p>
       </section>
 
       <section className="hero-section">
@@ -68,9 +47,9 @@ export default function HomePage({
 
       <section className="section-surface">
         <h2 className="section-title">Recently Posted</h2>
-        {displayProducts.length > 0 ? (
+        {products.length > 0 ? (
           <div className="product-grid">
-            {displayProducts.map((product) => (
+            {products.slice(0, 6).map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -82,7 +61,7 @@ export default function HomePage({
           </div>
         ) : (
           <div className="empty-state">
-            <p className="muted">No items match your search.</p>
+            <p className="muted">No items found. Try adjusting your search!</p>
           </div>
         )}
       </section>
