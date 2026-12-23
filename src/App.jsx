@@ -686,6 +686,7 @@ export default function App() {
     <div className="app-shell">
       <Header
         currentUser={currentUser}
+        currentPage={currentPage}
         setCurrentPage={setCurrentPage}
         handleLogout={handleLogout}
         onLoginClick={() => openAuth('login', 'home')}
@@ -702,7 +703,7 @@ export default function App() {
       <Toast toast={toast} onDismiss={() => setToast(null)} />
       <ConsentNotice setCurrentPage={setCurrentPage} />
 
-      {isLoggedIn && <Footer />}
+      <Footer />
     </div>
   );
 }

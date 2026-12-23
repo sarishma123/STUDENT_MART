@@ -1,13 +1,6 @@
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-export default function Footer({ setCurrentPage }) {
-  const navigate = useNavigate();
-
-  const goTo = (page) => {
-    navigate(page);
-    setCurrentPage?.(page);
-  };
-
+export default function Footer() {
   return (
     <footer className="site-footer" role="contentinfo">
       <div className="site-footer__grid">
@@ -21,13 +14,14 @@ export default function Footer({ setCurrentPage }) {
         </section>
 
         <section className="site-footer__section" aria-labelledby="safety-title">
-          <h3 id="safety-title" className="site-footer__section-title">Safety tips</h3>
+          <h3 id="safety-title" className="site-footer__section-title">Help &amp; Safety</h3>
           <ul className="site-footer__tips">
             <li>Meet in public places on campus.</li>
             <li>Inspect items before paying.</li>
             <li>Never pay in advance to strangers.</li>
             <li>Report suspicious listings immediately.</li>
           </ul>
+          <Link to="/privacy" className="site-footer__text-link">Safety and privacy</Link>
         </section>
 
         <section className="site-footer__section" aria-labelledby="contact-title">
@@ -40,21 +34,21 @@ export default function Footer({ setCurrentPage }) {
       </div>
 
       <nav className="site-footer__legal" aria-label="Legal">
-        <button type="button" className="site-footer__link" onClick={() => goTo('/privacy')}>
+        <Link className="site-footer__link" to="/privacy">
           Privacy
-        </button>
-        <button type="button" className="site-footer__link" onClick={() => goTo('/terms')}>
+        </Link>
+        <Link className="site-footer__link" to="/terms">
           Terms
-        </button>
-        <button type="button" className="site-footer__link" onClick={() => goTo('/refund')}>
+        </Link>
+        <Link className="site-footer__link" to="/refund">
           Refunds
-        </button>
-        <button type="button" className="site-footer__link" onClick={() => goTo('/cookies')}>
+        </Link>
+        <Link className="site-footer__link" to="/cookies">
           Cookies
-        </button>
-        <button type="button" className="site-footer__link" onClick={() => goTo('/data-deletion')}>
+        </Link>
+        <Link className="site-footer__link" to="/data-deletion">
           Delete account
-        </button>
+        </Link>
       </nav>
 
       <p className="site-footer__copyright">

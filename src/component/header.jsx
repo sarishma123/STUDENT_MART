@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 export default function Header({
   currentUser,
+  currentPage,
   setCurrentPage,
   handleLogout,
   onLoginClick,
@@ -23,6 +24,73 @@ export default function Header({
         <button type="button" className="site-brand" onClick={() => goTo('home')}>
           <span className="site-brand__name">Student Mart</span>
         </button>
+      </div>
+
+      <nav
+        id="primary-navigation"
+        className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`}
+        aria-label="Main navigation"
+      >
+        <button
+          type="button"
+          className="site-nav__link"
+          aria-current={currentPage === 'home' ? 'page' : undefined}
+          onClick={() => goTo('home')}
+        >
+          Home
+        </button>
+        <button
+          type="button"
+          className="site-nav__link"
+          aria-current={currentPage === 'browse' ? 'page' : undefined}
+          onClick={() => goTo('browse')}
+        >
+          Browse
+        </button>
+        {isLoggedIn && (
+          <button
+            type="button"
+            className="site-nav__link"
+            aria-current={currentPage === 'dashboard' ? 'page' : undefined}
+            onClick={() => goTo('dashboard')}
+          >
+            Dashboard
+          </button>
+        )}
+        {currentUser?.role === 'admin' && (
+          <button
+            type="button"
+            className="site-nav__link"
+            aria-current={currentPage === 'admin' ? 'page' : undefined}
+            onClick={() => goTo('admin')}
+          >
+            Admin
+          </button>
+        )}
+        {isLoggedIn && (
+          <button
+            type="button"
+            className="site-nav__link"
+            aria-current={currentPage === 'profile' ? 'page' : undefined}
+            onClick={() => goTo('profile')}
+          >
+            {currentUser?.name || 'Profile'}
+          </button>
+        )}
+      </nav>
+
+      <div className="home-search-wrapper">
+        <div className="home-search-box">
+          <Search size={18} className="home-search-icon" aria-hidden="true" />
+          <input
+            type="text"
+            placeholder="Search books, notes, electronics..."
+            value={searchQuery || ''}
+            onChange={(e) => onSearchChange(e.target.value)}
+            className="home-search-input"
+            aria-label="Search items"
+          />
+        </div>
       </div>
 
       <div className="site-header__actions">
@@ -57,56 +125,16 @@ export default function Header({
         )}
       </div>
 
-      {/* Search bar — sticky, centered, takes full width on mobile */}
-      <div className="home-search-wrapper">
-        <div className="home-search-box">
-          <Search size={18} className="home-search-icon" aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Search books, notes, electronics..."
-            value={searchQuery || ''}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="home-search-input"
-            aria-label="Search items"
-          />
-        </div>
-
-        {menuOpen ? (
-          <nav className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`}>
-            <button onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label="Toggle menu">
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-
-            <button onClick={() => goTo('home')} className="site-nav__link">
-              Home
-            </button>
-            <button onClick={() => goTo('browse')} className="site-nav__link">
-              Browse
-            </button>
-            {currentUser?.role === 'admin' && (
-              <button onClick={() => goTo('admin')} className="site-nav__link">
-                Admin
-              </button>
-            )}
-            <button onClick={() => goTo('dashboard')} className="site-nav__link">
-              Dashboard
-            </button>
-            <button onClick={() => goTo('profile')} className="site-nav__link">
-              {currentUser?.name || 'Profile'}
-            </button>
-          </nav>
-        ) : (
-          <button
-            type="button"
-            className="site-menu-toggle"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        )}
-      </div>
+      <button
+        type="button"
+        className="site-menu-toggle"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+      >
+        {menuOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
     </header>
   );
 }
