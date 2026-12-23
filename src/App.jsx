@@ -493,13 +493,22 @@ export default function App() {
 
   const renderHome = () => (
     <HomePage
-      products={filteredProducts}
+      products={products}
+      filteredProducts={filteredProducts}
       searchQuery={searchQuery}
-      onSearchChange={setSearchQuery}
+      selectedCategory={selectedCategory}
       wishlist={wishlist}
       onToggleWishlist={toggleWishlist}
       onViewDetails={(id) => setCurrentPage(`product-${id}`)}
-      onLoginClick={() => openAuth('login', 'home')}
+      onSellClick={() => {
+        if (isLoggedIn) {
+          setCurrentPage('add-product');
+        } else {
+          openAuth('login', 'add-product');
+        }
+      }}
+      onSeeAll={() => setCurrentPage('browse')}
+      onSelectCategoryClick={setSelectedCategory}
     />
   );
 
@@ -677,8 +686,16 @@ export default function App() {
         setCurrentPage={setCurrentPage}
         handleLogout={handleLogout}
         onLoginClick={() => openAuth('login', 'home')}
-        onBuySellClick={() => setCurrentPage('browse')}
+        onSellClick={() => {
+          if (isLoggedIn) {
+            setCurrentPage('add-product');
+          } else {
+            openAuth('login', 'add-product');
+          }
+        }}
         isLoggedIn={isLoggedIn}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
       <main className="app-main">

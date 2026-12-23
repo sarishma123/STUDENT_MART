@@ -23,16 +23,16 @@ const HOMEPAGE_CATEGORIES = [
 
 // Sample items shown for preview when no real products exist yet.
 const SAMPLE_PRODUCTS = [
-  { id: 'sample-1', title: 'Introduction to Programming (2nd ed.)', price: 650, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-2', title: 'Semester 4 DBMS notes (full set)', price: 300, condition: 'Like New', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-3', title: 'Scientific calculator', price: 900, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-4', title: 'Study desk lamp', price: 450, condition: 'Fair', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-5', title: 'Microwave (small, hostel-size)', price: 2200, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-6', title: 'Notebook bundle (5 pcs)', price: 250, condition: 'Like New', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-7', title: 'Engineering mechanics textbook', price: 500, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-8', title: 'Wireless mouse', price: 350, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-9', title: 'Wall hooks & organiser set', price: 150, condition: 'Good', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
-  { id: 'sample-10', title: 'Backpack (laptop sleeve)', price: 800, condition: 'Fair', campus: 'Main Campus', seller: 'Sample', posted: 'Just now', isSample: true },
+  { id: 'sample-1', title: 'Introduction to Programming (2nd ed.)', category: 'Textbooks', price: 650, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-2', title: 'Semester 4 DBMS notes (full set)', category: 'Notes', price: 300, condition: 'Like New', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-3', title: 'Scientific calculator', category: 'Calculators', price: 900, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-4', title: 'Study desk lamp', category: 'Electronics', price: 450, condition: 'Fair', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-5', title: 'Small hostel-size microwave', category: 'Hostel Essentials', price: 2200, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-6', title: 'Notebook bundle (5 pcs)', category: 'Stationery', price: 250, condition: 'Like New', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-7', title: 'Engineering mechanics textbook', category: 'Textbooks', price: 500, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-8', title: 'Wireless mouse', category: 'Electronics', price: 350, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-9', title: 'Wall hooks & organiser set', category: 'Hostel Essentials', price: 150, condition: 'Good', seller: 'Student seller', posted: 'Sample listing', isSample: true },
+  { id: 'sample-10', title: 'Backpack (laptop sleeve)', category: 'Other', price: 800, condition: 'Fair', seller: 'Student seller', posted: 'Sample listing', isSample: true },
 ];
 
 const SLIDES = [
@@ -65,27 +65,22 @@ const SLIDES = [
 const FOR_YOU_PAGE_SIZE = 10;
 
 export default function HomePage({
-  products,
-  filteredProducts,
+  products = [],
+  filteredProducts = products,
   searchQuery,
-  onSearchChange,
   selectedCategory,
-  onSelectCategory,
   wishlist,
   onToggleWishlist,
   onViewDetails,
-  onLoginClick,
   onSellClick,
   onSeeAll,
   onSelectCategoryClick,
-  showToast,
 }) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(FOR_YOU_PAGE_SIZE);
 
   const hasProducts = products.length > 0;
 
-  // Preview items (clearly marked) are used when there are no real products yet.
   const previewProducts = useMemo(
     () => (hasProducts ? products : SAMPLE_PRODUCTS),
     [hasProducts, products],
@@ -96,10 +91,11 @@ export default function HomePage({
     if (!searchQuery.trim() && (selectedCategory === 'All' || !selectedCategory)) {
       return SAMPLE_PRODUCTS;
     }
+    const query = searchQuery.trim().toLowerCase();
     return SAMPLE_PRODUCTS.filter((product) => {
-      const matchesQuery = searchQuery.trim()
-        ? product.title.toLowerCase().includes(searchQuery.trim().toLowerCase())
-        : true;
+      const matchesQuery = !query
+        || product.title.toLowerCase().includes(query)
+        || product.category.toLowerCase().includes(query);
       const matchesCategory = selectedCategory && selectedCategory !== 'All'
         ? product.category === selectedCategory
         : true;
@@ -107,10 +103,7 @@ export default function HomePage({
     });
   }, [hasProducts, filteredProducts, searchQuery, selectedCategory]);
 
-  const newestProducts = useMemo(
-    () => [...previewProducts].sort((a, b) => b.id - a.id).slice(0, 10),
-    [previewProducts],
-  );
+  const newestProducts = previewProducts.slice(0, 10);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -119,17 +112,21 @@ export default function HomePage({
     return () => window.clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    setVisibleCount(FOR_YOU_PAGE_SIZE);
+  }, [searchQuery, selectedCategory]);
+
   const goToSlide = (index) => {
     setSlideIndex((index + SLIDES.length) % SLIDES.length);
   };
 
   const handleSlideAction = (action) => {
     if (action === 'sell') {
-      onSellClick();
+      onSellClick?.();
     } else if (action === 'browse') {
-      onSeeAll();
+      onSeeAll?.();
     } else {
-      onSelectCategoryClick(action);
+      onSelectCategoryClick?.(action);
     }
   };
 
@@ -137,12 +134,12 @@ export default function HomePage({
 
   const handleToggleWishlist = (productId) => {
     if (typeof productId === 'string' && productId.startsWith('sample-')) return;
-    onToggleWishlist(productId);
+    onToggleWishlist?.(productId);
   };
 
   const handleViewDetails = (productId) => {
     if (typeof productId === 'string' && productId.startsWith('sample-')) return;
-    onViewDetails(productId);
+    onViewDetails?.(productId);
   };
 
   const renderProductCard = (product) => (
@@ -164,7 +161,7 @@ export default function HomePage({
             <button
               type="button"
               className={`home-sidebar__item ${(!selectedCategory || selectedCategory === 'All') ? 'home-sidebar__item--active' : ''}`}
-              onClick={() => onSelectCategoryClick('All')}
+              onClick={() => onSelectCategoryClick?.('All')}
             >
               All Items
             </button>
@@ -173,7 +170,7 @@ export default function HomePage({
                 key={value}
                 type="button"
                 className={`home-sidebar__item ${selectedCategory === value ? 'home-sidebar__item--active' : ''}`}
-                onClick={() => onSelectCategoryClick(value)}
+                onClick={() => onSelectCategoryClick?.(value)}
               >
                 <Icon size={16} aria-hidden="true" />
                 {label}
@@ -187,7 +184,7 @@ export default function HomePage({
             <button
               type="button"
               className={`home-chip ${(!selectedCategory || selectedCategory === 'All') ? 'home-chip--active' : ''}`}
-              onClick={() => onSelectCategoryClick('All')}
+              onClick={() => onSelectCategoryClick?.('All')}
             >
               All
             </button>
@@ -196,7 +193,7 @@ export default function HomePage({
                 key={value}
                 type="button"
                 className={`home-chip ${selectedCategory === value ? 'home-chip--active' : ''}`}
-                onClick={() => onSelectCategoryClick(value)}
+                onClick={() => onSelectCategoryClick?.(value)}
               >
                 <Icon size={14} aria-hidden="true" />
                 {label}
@@ -273,7 +270,7 @@ export default function HomePage({
           {!hasProducts && (
             <section className="home-empty-banner" aria-label="No items yet">
               <p className="home-empty-banner__text">
-                Nothing posted yet. Be the first to sell something.
+                These are sample listings. Post an item to add the first real listing.
               </p>
               <button type="button" className="btn btn-highlight" onClick={onSellClick}>
                 Post an item
@@ -301,7 +298,7 @@ export default function HomePage({
                   key={value}
                   type="button"
                   className="home-category-tile"
-                  onClick={() => onSelectCategoryClick(value)}
+                  onClick={() => onSelectCategoryClick?.(value)}
                 >
                   <span className="home-category-tile__icon">
                     <Icon size={26} aria-hidden="true" />
@@ -340,7 +337,7 @@ export default function HomePage({
 
           {!hasProducts && (
             <p className="home-sample-note muted">
-              Items shown above are sample listings for preview only.
+              Sample listings are for display only and cannot be saved or opened.
             </p>
           )}
         </div>
