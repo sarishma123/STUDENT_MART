@@ -256,7 +256,7 @@ export default function AuthPage({
                 Forgot your password?
               </button>}
 
-              <button type="submit" className="btn btn-primary btn-block">
+              <button type="submit" className="btn btn-primary btn-block auth-submit">
                 <LogIn size={18} />
                 Sign In
               </button>
@@ -365,6 +365,14 @@ export default function AuthPage({
             <button type="submit" className="btn btn-primary btn-block"><KeyRound size={18} /> Update Password</button>
           </form>
         )}
+        <button
+          type="button"
+          className="auth-browse-button"
+          onClick={() => setCurrentPage('browse')}
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          Continue browsing
+        </button>
       </div>
     </div>
   );
