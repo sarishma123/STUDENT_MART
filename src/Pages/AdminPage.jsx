@@ -34,7 +34,7 @@ export default function AdminPage({ onLoad, onDeleteProduct, onBack }) {
   }
 
   return (
-    <main className="page page--wide">
+    <main className="page page--wide admin-dashboard">
       {pendingDelete && (
         <ConfirmDialog
           title="Remove this listing?"
