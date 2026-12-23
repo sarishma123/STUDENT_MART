@@ -26,6 +26,7 @@ import TermsPage from './Pages/TermsPage';
 import RefundPage from './Pages/RefundPage';
 import CookiePolicyPage from './Pages/CookiePolicyPage';
 import DataDeletionPage from './Pages/DataDeletionPage';
+import MessagesPage from './Pages/MessagesPage';
 import Toast from './component/Toast';
 
 const categoryIds = {
@@ -75,6 +76,8 @@ function pageToPath(page) {
   if (page === 'refund') return '/refund';
   if (page === 'cookies') return '/cookies';
   if (page === 'data-deletion') return '/data-deletion';
+  if (page === 'messages') return '/messages';
+  if (page.startsWith('conversation-')) return `/messages/${page.slice('conversation-'.length)}`;
   if (page.startsWith('product-')) return `/products/${page.slice('product-'.length)}`;
   if (page.startsWith('edit-')) return `/products/${page.slice('edit-'.length)}/edit`;
   return '/';
@@ -96,7 +99,10 @@ function pathToPage(pathname) {
   if (pathname === '/refund') return 'refund';
   if (pathname === '/cookies') return 'cookies';
   if (pathname === '/data-deletion') return 'data-deletion';
+  if (pathname === '/messages') return 'messages';
 
+  const conversationMatch = pathname.match(/^\/messages\/(\d+)$/);
+  if (conversationMatch) return `conversation-${conversationMatch[1]}`;
   const editMatch = pathname.match(/^\/products\/(\d+)\/edit$/);
   if (editMatch) return `edit-${editMatch[1]}`;
 
@@ -267,6 +273,20 @@ export default function App() {
       setCurrentPage('add-product');
     } else {
       openAuth('login', 'add-product');
+    }
+  };
+
+  const handleMessageSeller = async (productId) => {
+    if (!isLoggedIn) {
+      openAuth('login', `product-${productId}`);
+      return;
+    }
+
+    try {
+      const data = await api.startConversation(productId);
+      setCurrentPage(`conversation-${data.conversation_id}`);
+    } catch (error) {
+      showToast(`Could not open conversation: ${error.message}`, 'error');
     }
   };
 
@@ -532,6 +552,34 @@ export default function App() {
     />
   );
 
+  const renderProductDetail = () => {
+    const productId = Number(currentPage.slice('product-'.length));
+    const product = products.find((item) => item.id === productId);
+
+    return product ? (
+      <ProductDetailPage
+        product={product}
+        wishlist={wishlist}
+        onToggleWishlist={toggleWishlist}
+        onBuyProduct={handleBuyProduct}
+        onLoginToBuy={() => openAuth('login', `product-${product.id}`)}
+        onMessageSeller={() => handleMessageSeller(product.id)}
+        onLoginToMessage={() => openAuth('login', `product-${product.id}`)}
+        onReportProduct={handleReportProduct}
+        currentUser={currentUser}
+        isLoggedIn={isLoggedIn}
+        setCurrentPage={setCurrentPage}
+      />
+    ) : (
+      <div className="page page--narrow empty-state">
+        <p className="muted">This listing is unavailable or no longer active.</p>
+        <button type="button" className="btn btn-primary" onClick={() => setCurrentPage('browse')}>
+          Browse available items
+        </button>
+      </div>
+    );
+  };
+
   const renderPage = () => {
     if (!isLoggedIn) {
       if (currentPage === 'auth' || currentPage === 'login' || currentPage === 'register') {
@@ -552,6 +600,10 @@ export default function App() {
         return renderBrowse();
       }
 
+      if (currentPage.startsWith('product-')) {
+        return renderProductDetail();
+      }
+
       if (currentPage === 'privacy') return <PrivacyPage setCurrentPage={setCurrentPage} />;
       if (currentPage === 'terms') return <TermsPage setCurrentPage={setCurrentPage} />;
       if (currentPage === 'refund') return <RefundPage setCurrentPage={setCurrentPage} />;
@@ -559,6 +611,8 @@ export default function App() {
 
       if (
         ['add-product', 'dashboard', 'profile', 'change-password', 'admin', 'data-deletion'].includes(currentPage)
+        || currentPage === 'messages'
+        || currentPage.startsWith('conversation-')
         || currentPage.startsWith('edit-')
       ) {
         return <Navigate to="/login" replace state={{ from: location.pathname }} />;
@@ -641,31 +695,27 @@ export default function App() {
       case 'data-deletion':
         return <DataDeletionPage />;
 
-      default:
-        if (currentPage.startsWith('product-')) {
-          const productId = parseFloat(currentPage.split('-')[1]);
-          const product = products.find((item) => item.id === productId);
+      case 'messages':
+        return (
+          <MessagesPage
+            currentUser={currentUser}
+            setCurrentPage={setCurrentPage}
+          />
+        );
 
-          return product ? (
-            <ProductDetailPage
-              product={product}
-              wishlist={wishlist}
-              onToggleWishlist={toggleWishlist}
-              onBuyProduct={handleBuyProduct}
-              onLoginToBuy={() => openAuth('login', `product-${product.id}`)}
-              onReportProduct={handleReportProduct}
+      default:
+        if (currentPage.startsWith('conversation-')) {
+          return (
+            <MessagesPage
               currentUser={currentUser}
-              isLoggedIn={isLoggedIn}
+              conversationId={Number(currentPage.slice('conversation-'.length))}
               setCurrentPage={setCurrentPage}
             />
-          ) : (
-            <div className="page page--narrow empty-state">
-              <p className="muted">This listing is unavailable or no longer active.</p>
-              <button type="button" className="btn btn-primary" onClick={() => setCurrentPage('browse')}>
-                Browse available items
-              </button>
-            </div>
           );
+        }
+
+        if (currentPage.startsWith('product-')) {
+          return renderProductDetail();
         }
 
         if (currentPage.startsWith('edit-')) {
