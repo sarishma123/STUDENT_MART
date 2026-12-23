@@ -513,6 +513,10 @@ select:focus-visible {
   cursor: pointer;
 }
 
+.mobile-bottom-bar {
+  display: none;
+}
+
 .site-footer {
   width: 100%;
   margin: 2rem 0 0;
@@ -1411,6 +1415,59 @@ select:focus-visible {
 
   .site-footer__legal {
     gap: 0.85rem;
+  }
+
+  .app-main {
+    padding-bottom: 5.5rem;
+  }
+
+  .site-footer {
+    margin-bottom: 4.5rem;
+  }
+
+  .mobile-bottom-bar {
+    position: fixed;
+    z-index: 110;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.2rem;
+    padding: 0.35rem 0.45rem calc(0.35rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 -4px 16px rgba(27, 67, 50, 0.08);
+  }
+
+  .mobile-bottom-bar__tab {
+    display: flex;
+    min-width: 0;
+    min-height: 3.25rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .mobile-bottom-bar__tab--active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .mobile-bottom-bar__label {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

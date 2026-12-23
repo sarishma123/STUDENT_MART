@@ -28,6 +28,12 @@ export default function DashboardPage({
     }
   };
 
+  const confirmDelete = async () => {
+    if (pendingDelete === null) return;
+    const deleted = await onDeleteProduct(pendingDelete);
+    if (deleted) setPendingDelete(null);
+  };
+
   return (
     <div className="page page--medium">
       {pendingDelete && (
@@ -36,10 +42,7 @@ export default function DashboardPage({
           message="This permanently removes the listing and its uploaded photo."
           confirmLabel="Delete listing"
           onCancel={() => setPendingDelete(null)}
-          onConfirm={() => {
-            onDeleteProduct(pendingDelete);
-            setPendingDelete(null);
-          }}
+          onConfirm={confirmDelete}
         />
       )}
       <div className="dashboard-header">

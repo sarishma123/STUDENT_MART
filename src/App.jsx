@@ -5,6 +5,7 @@ import './App.css';
 import Header from './component/header';
 import Footer from './component/footer';
 import ConsentNotice from './component/ConsentNotice';
+import MobileBottomBar from './component/MobileBottomBar';
 
 import { categories } from './Data/product';
 import { api } from './api';
@@ -384,11 +385,14 @@ export default function App() {
   const handleDeleteProduct = async (productId) => {
     try {
       await api.deleteProduct(productId);
-      setProducts(products.filter((product) => product.id !== productId));
-      setUserProducts(userProducts.filter((product) => product.id !== productId));
+      setProducts((current) => current.filter((product) => product.id !== productId));
+      setUserProducts((current) => current.filter((product) => product.id !== productId));
+      setWishlist((current) => current.filter((id) => id !== productId));
       showToast('Product deleted.');
+      return true;
     } catch (error) {
       showToast(`Could not delete product: ${error.message}`, 'error');
+      return false;
     }
   };
 
@@ -709,6 +713,12 @@ export default function App() {
       <ConsentNotice setCurrentPage={setCurrentPage} />
 
       <Footer />
+      <MobileBottomBar
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        onSellClick={handleSellClick}
+        onShowToast={showToast}
+      />
     </div>
   );
 }

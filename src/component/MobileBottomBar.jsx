@@ -1,24 +1,19 @@
 import { Home, LayoutGrid, PlusCircle, MessageCircle, UserCircle } from 'lucide-react';
-import { Navigate, useNavigate } from 'react-router-dom';
 
 const BOTTOM_TABS = [
-  { key: 'home', label: 'Home', icon: Home, path: '/' },
-  { key: 'categories', label: 'Categories', icon: LayoutGrid, path: '/browse' },
-  { key: 'sell', label: 'Sell', icon: PlusCircle, path: '/products/new' },
+  { key: 'home', label: 'Home', icon: Home },
+  { key: 'categories', label: 'Browse', icon: LayoutGrid },
+  { key: 'sell', label: 'Post item', icon: PlusCircle },
   { key: 'messages', label: 'Messages', icon: MessageCircle },
-  { key: 'account', label: 'Account', icon: UserCircle, path: '/profile' },
+  { key: 'account', label: 'Account', icon: UserCircle },
 ];
 
 export default function MobileBottomBar({
   currentPage,
   setCurrentPage,
-  isLoggedIn,
-  onLoginClick,
   onSellClick,
   onShowToast,
 }) {
-  const navigate = useNavigate();
-
   const activeKey = useMemoKey(currentPage);
 
   const handleTabClick = (tab) => {
@@ -26,11 +21,15 @@ export default function MobileBottomBar({
       onShowToast?.('Messages are coming soon!', 'success');
       return;
     }
-    if (!isLoggedIn && (tab.key === 'account' || tab.key === 'sell')) {
-      navigate(tab.path, { replace: true, state: { from: location.pathname } });
+    if (tab.key === 'sell') {
+      onSellClick?.();
       return;
     }
-    setCurrentPage?.(tab.key === 'categories' ? 'browse' : tab.key);
+    const page = {
+      categories: 'browse',
+      account: 'profile',
+    }[tab.key] || tab.key;
+    setCurrentPage?.(page);
   };
 
   return (
@@ -58,6 +57,7 @@ export default function MobileBottomBar({
 // Simple memo kept inline: derive active key from current page path.
 function useMemoKey(currentPage) {
   const page = currentPage || 'home';
+  if (page === 'browse') return 'categories';
   if (page === 'add-product' || page.startsWith('edit-')) return 'sell';
   if (page === 'dashboard' || page === 'profile' || page.startsWith('change-')) return 'account';
   return 'home';
