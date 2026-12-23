@@ -548,8 +548,13 @@ export default function App() {
         return renderBrowse();
       }
 
+      if (currentPage === 'privacy') return <PrivacyPage setCurrentPage={setCurrentPage} />;
+      if (currentPage === 'terms') return <TermsPage setCurrentPage={setCurrentPage} />;
+      if (currentPage === 'refund') return <RefundPage setCurrentPage={setCurrentPage} />;
+      if (currentPage === 'cookies') return <CookiePolicyPage setCurrentPage={setCurrentPage} />;
+
       if (
-        ['add-product', 'dashboard', 'profile', 'change-password', 'admin'].includes(currentPage)
+        ['add-product', 'dashboard', 'profile', 'change-password', 'admin', 'data-deletion'].includes(currentPage)
         || currentPage.startsWith('edit-')
       ) {
         return <Navigate to="/login" replace state={{ from: location.pathname }} />;
