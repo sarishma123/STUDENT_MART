@@ -51,6 +51,16 @@ export default function Header({
           <button
             type="button"
             className="site-nav__link"
+            aria-current={currentPage === 'messages' || currentPage.startsWith('conversation-') ? 'page' : undefined}
+            onClick={() => goTo('messages')}
+          >
+            Messages
+          </button>
+        )}
+        {isLoggedIn && (
+          <button
+            type="button"
+            className="site-nav__link"
             aria-current={currentPage === 'dashboard' ? 'page' : undefined}
             onClick={() => goTo('dashboard')}
           >

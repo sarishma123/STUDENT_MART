@@ -6,6 +6,8 @@ export default function ProductDetailPage({
   onToggleWishlist,
   onBuyProduct,
   onLoginToBuy,
+  onMessageSeller,
+  onLoginToMessage,
   currentUser,
   isLoggedIn,
   setCurrentPage,
@@ -57,7 +59,7 @@ export default function ProductDetailPage({
           <div className="detail-price-box">
             <p className="detail-meta-label">Price</p>
             <p className="detail-price-value">
-              NPR{product.price}
+              NPR {product.price}
             </p>
           </div>
 
@@ -72,12 +74,29 @@ export default function ProductDetailPage({
             </div>
           </div>
 
+          <section className="detail-description">
+            <h2 className="detail-meta-label">Description</h2>
+            <p className="detail-description__text">
+              {product.description || 'The seller has not added a description.'}
+            </p>
+          </section>
+
           <div className="detail-seller-card">
             <p className="detail-meta-label"> Contact</p>
             <p className="detail-contact-value">
-              Seller contact details are shared after a purchase.
+              Message the seller to ask questions about this item before buying.
             </p>
           </div>
+
+          {!isOwner && !isSold && (
+            <button
+              type="button"
+              onClick={isLoggedIn ? onMessageSeller : onLoginToMessage}
+              className="btn btn-secondary btn-block"
+            >
+              {isLoggedIn ? 'Message Seller' : 'Sign in to Message Seller'}
+            </button>
+          )}
 
           {!isLoggedIn && (
             <button onClick={onLoginToBuy} className="btn btn-primary btn-block">
@@ -92,8 +111,12 @@ export default function ProductDetailPage({
           )}
 
           {isLoggedIn && isOwner && (
-            <button className="btn btn-secondary btn-block" disabled>
-              Your Listing
+            <button
+              type="button"
+              className="btn btn-secondary btn-block"
+              onClick={() => setCurrentPage(`edit-${product.id}`)}
+            >
+              Edit Listing
             </button>
           )}
 

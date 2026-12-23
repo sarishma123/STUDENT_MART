@@ -767,7 +767,6 @@ export default function App() {
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
         onSellClick={handleSellClick}
-        onShowToast={showToast}
       />
     </div>
   );

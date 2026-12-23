@@ -12,13 +12,12 @@ export default function MobileBottomBar({
   currentPage,
   setCurrentPage,
   onSellClick,
-  onShowToast,
 }) {
   const activeKey = useMemoKey(currentPage);
 
   const handleTabClick = (tab) => {
     if (tab.key === 'messages') {
-      onShowToast?.('Messages are coming soon!', 'success');
+      setCurrentPage?.('messages');
       return;
     }
     if (tab.key === 'sell') {
@@ -58,6 +57,7 @@ export default function MobileBottomBar({
 function useMemoKey(currentPage) {
   const page = currentPage || 'home';
   if (page === 'browse') return 'categories';
+  if (page === 'messages' || page.startsWith('conversation-')) return 'messages';
   if (page === 'add-product' || page.startsWith('edit-')) return 'sell';
   if (page === 'dashboard' || page === 'profile' || page.startsWith('change-')) return 'account';
   return 'home';
