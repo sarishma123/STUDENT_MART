@@ -261,6 +261,14 @@ export default function App() {
     navigate(mode === 'register' ? '/register' : '/login');
   };
 
+  const handleSellClick = () => {
+    if (isLoggedIn) {
+      setCurrentPage('add-product');
+    } else {
+      openAuth('login', 'add-product');
+    }
+  };
+
   const handleLogin = async (email, password) => {
     try {
       const data = await api.login(email, password);
@@ -500,13 +508,7 @@ export default function App() {
       wishlist={wishlist}
       onToggleWishlist={toggleWishlist}
       onViewDetails={(id) => setCurrentPage(`product-${id}`)}
-      onSellClick={() => {
-        if (isLoggedIn) {
-          setCurrentPage('add-product');
-        } else {
-          openAuth('login', 'add-product');
-        }
-      }}
+      onSellClick={handleSellClick}
       onSeeAll={() => setCurrentPage('browse')}
       onSelectCategoryClick={setSelectedCategory}
     />
@@ -536,6 +538,7 @@ export default function App() {
             onRegister={handleRegister}
             onForgotPassword={handleForgotPassword}
             onResetPassword={handleResetPassword}
+            setCurrentPage={setCurrentPage}
             initialMode={initialMode}
           />
         );
@@ -686,13 +689,7 @@ export default function App() {
         setCurrentPage={setCurrentPage}
         handleLogout={handleLogout}
         onLoginClick={() => openAuth('login', 'home')}
-        onSellClick={() => {
-          if (isLoggedIn) {
-            setCurrentPage('add-product');
-          } else {
-            openAuth('login', 'add-product');
-          }
-        }}
+        onSellClick={handleSellClick}
         isLoggedIn={isLoggedIn}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
