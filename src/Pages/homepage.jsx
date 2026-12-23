@@ -189,14 +189,13 @@ export default function HomePage({
             >
               All
             </button>
-            {HOMEPAGE_CATEGORIES.map(({ label, value, icon: Icon }) => (
+            {HOMEPAGE_CATEGORIES.map(({ label, value }) => (
               <button
                 key={value}
                 type="button"
                 className={`home-chip ${selectedCategory === value ? 'home-chip--active' : ''}`}
                 onClick={() => onSelectCategoryClick?.(value)}
               >
-                <Icon size={14} aria-hidden="true" />
                 {label}
               </button>
             ))}

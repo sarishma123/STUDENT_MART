@@ -1,3 +1,5 @@
+import { Heart } from 'lucide-react';
+
 export default function ProductCard({
   product,
   isWishlisted,
@@ -38,7 +40,7 @@ export default function ProductCard({
             className="product-card__wishlist"
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           >
-            {isWishlisted ? '❤️' : '🤍'}
+            <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} aria-hidden="true" />
           </button>
         )}
       </div>

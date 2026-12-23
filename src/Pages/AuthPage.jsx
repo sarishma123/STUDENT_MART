@@ -189,8 +189,8 @@ export default function AuthPage({
     <div className="auth-page">
       <div className="auth-card">
         <h1 className="auth-title">
-          {mode === 'login' && '👋 Welcome Back!'}
-          {mode === 'register' && '✨ Join Campus Community'}
+          {mode === 'login' && 'Welcome Back!'}
+          {mode === 'register' && 'Join Campus Community'}
           {mode === 'forgot' && 'Reset Your Password'}
           {mode === 'reset' && 'Choose a New Password'}
         </h1>
