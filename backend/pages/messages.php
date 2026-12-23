@@ -43,7 +43,12 @@ function messagesPositiveInteger($value): int
 }
 
 if ($method === 'GET') {
-    $conversationId = messagesPositiveInteger($_GET['conversation_id'] ?? null);
+    $conversationId = isset($_GET['conversation_id'])
+        ? messagesPositiveInteger($_GET['conversation_id'])
+        : 0;
+    if (isset($_GET['conversation_id']) && $conversationId <= 0) {
+        jsonError('Invalid conversation ID.', 422);
+    }
 
     if ($conversationId > 0) {
         $stmt = $conn->prepare("SELECT c.conversation_id, c.product_id, c.buyer_id, c.seller_id,
