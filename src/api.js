@@ -107,6 +107,13 @@ export const api = {
   reportProduct: (productId, reason, details = '') => jsonRequest('/reports.php', { product_id: productId, reason, details }),
   getProduct: (productId) => apiRequest(`/products.php?id=${encodeURIComponent(productId)}`),
   getSellerContact: (productId) => apiRequest(`/products.php?contact_product_id=${encodeURIComponent(productId)}`),
+  getConversations: () => apiRequest('/messages.php'),
+  getConversation: (conversationId) =>
+    apiRequest(`/messages.php?conversation_id=${encodeURIComponent(conversationId)}`),
+  startConversation: (productId) =>
+    jsonRequest('/messages.php', { action: 'start', product_id: productId }),
+  sendMessage: (conversationId, message) =>
+    jsonRequest('/messages.php', { conversation_id: conversationId, message }),
   createProduct: (product) => jsonRequest('/products.php', product),
   uploadProductImage,
   purchaseProduct: (productId) => jsonRequest('/products.php', { type: 'purchase', product_id: productId }),
