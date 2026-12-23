@@ -3,9 +3,21 @@ export default function ProductCard({
   isWishlisted,
   onToggleWishlist,
   onViewDetails,
+  isPreview = false,
 }) {
   return (
-    <article className={`product-card ${product.isSold ? 'product-card--sold' : ''}`} onClick={onViewDetails}>
+    <article
+      className={`product-card ${product.isSold ? 'product-card--sold' : ''} ${isPreview ? 'product-card--preview' : ''}`}
+      onClick={isPreview ? undefined : onViewDetails}
+      onKeyDown={(event) => {
+        if (!isPreview && event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          onViewDetails?.();
+        }
+      }}
+      role={isPreview ? undefined : 'button'}
+      tabIndex={isPreview ? undefined : 0}
+    >
       <div className="product-card__media">
         {product.image ? (
           <img src={product.image} alt={product.title} className="product-card__image" />
@@ -14,17 +26,21 @@ export default function ProductCard({
         )}
 
         {product.isSold && <span className="product-card__sold-tag">Sold</span>}
+        {isPreview && <span className="product-card__preview-tag">Sample</span>}
 
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleWishlist();
-          }}
-          className="product-card__wishlist"
-          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          {isWishlisted ? '❤️' : '🤍'}
-        </button>
+        {!isPreview && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleWishlist();
+            }}
+            className="product-card__wishlist"
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            {isWishlisted ? '❤️' : '🤍'}
+          </button>
+        )}
       </div>
 
       <div className="product-card__body">

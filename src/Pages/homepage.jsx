@@ -147,6 +147,7 @@ export default function HomePage({
       key={product.id}
       product={product}
       isWishlisted={wishlist.includes(product.id)}
+      isPreview={product.isSample}
       onToggleWishlist={() => handleToggleWishlist(product.id)}
       onViewDetails={() => handleViewDetails(product.id)}
     />
