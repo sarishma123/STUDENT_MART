@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 const KEY = 'student_mart_cookie_consent';
 
-export default function CookieConsent({ setCurrentPage }) {
+export default function ConsentNotice({ setCurrentPage }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
